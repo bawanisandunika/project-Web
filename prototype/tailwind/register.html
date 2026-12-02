@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register (Tailwind Prototype) | GreenLeaf Nursery</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAF7F0] text-[#1B3A1F]">
+<header class="bg-[#2E7D32] text-white">
+<div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap gap-3 items-center">
+<a href="catalogue.html" class="font-bold text-lg">&#127807; GreenLeaf Nursery</a>
+<span class="bg-white text-[#2E7D32] font-bold rounded-full px-3 py-0.5 text-sm">Prototype &middot; Tailwind</span>
+<nav class="ml-auto space-x-3"><a class="underline" href="catalogue.html">Shop Products (Prototype)</a><a class="underline" href="register.html">Register (Prototype)</a></nav>
+</div>
+</header>
+<main class="max-w-2xl mx-auto px-4 py-8">
+<h1 class="text-2xl font-bold mb-2">Create Your Account (Prototype — Tailwind)</h1>
+<p class="mb-4">Same content and validation rules as the custom-CSS prototype, rebuilt with the Tailwind CDN. The 5 error cases appear in order: (1) empty fields, (2) bad email, (3) weak password, (4) mismatched confirmation, (5) short phone / address. Nothing is saved.</p>
+<div id="error-summary" class="hidden bg-red-50 border-2 border-red-700 rounded-lg p-4 mb-4" role="alert" aria-live="assertive" tabindex="-1"></div>
+<p id="demo-message" class="hidden bg-[#E8F5E9] border-2 border-[#81C784] rounded-lg p-4 mb-4"></p>
+<form id="register-form" class="space-y-4" novalidate>
+<div><label class="block font-bold" for="full_name">Full name</label><input class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="text" id="full_name" required><p class="text-red-700" id="full_name-error" aria-live="polite"></p></div>
+<div><label class="block font-bold" for="email">Email address</label><input class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="email" id="email" required><p class="text-red-700" id="email-error" aria-live="polite"></p></div>
+<div><label class="block font-bold" for="phone">Phone number</label><input class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="tel" id="phone" required><p class="text-sm text-gray-600">Sri Lankan number, for example 0771234567 or +94771234567.</p><p class="text-red-700" id="phone-error" aria-live="polite"></p></div>
+<div><label class="block font-bold" for="address">Delivery address</label><textarea class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" id="address" rows="3" required></textarea><p class="text-red-700" id="address-error" aria-live="polite"></p></div>
+<div><label class="block font-bold" for="password">Password</label><input class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="password" id="password" required><p class="text-sm text-gray-600">At least 8 characters, with one uppercase letter, one lowercase letter and one digit.</p><p class="text-red-700" id="password-error" aria-live="polite"></p></div>
+<div><label class="block font-bold" for="confirm_password">Confirm password</label><input class="w-full border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="password" id="confirm_password" required><p class="text-red-700" id="confirm_password-error" aria-live="polite"></p></div>
+<button class="bg-[#2E7D32] text-white rounded-lg px-5 py-2 font-bold" type="submit">Register (Prototype)</button>
+</form>
+<p class="mt-4">See also: <a class="underline text-[#2E7D32]" href="catalogue.html">Catalogue (Prototype — Tailwind)</a> &middot; <a class="underline text-[#2E7D32]" href="../custom/register.html">Custom-CSS version</a></p>
+</main>
+<footer class="bg-[#E8F5E9] border-t-2 border-[#81C784] py-5"><div class="max-w-2xl mx-auto px-4"><p>GreenLeaf Nursery — Tailwind prototype. No account is created and no data is saved.</p></div></footer>
+<script>
+// Same validation rules as the live site and the custom prototype.
+// No storage of any kind. Success shows a demo message only.
+(function () {
+    var form = document.getElementById('register-form');
+    function err(id, msg) { var el = document.getElementById(id + '-error'); if (el) el.textContent = msg || ''; }
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('full_name').value;
+        var email = document.getElementById('email').value;
+        var phone = document.getElementById('phone').value;
+        var address = document.getElementById('address').value;
+        var password = document.getElementById('password').value;
+        var confirm = document.getElementById('confirm_password').value;
+        var pwMsg = '';
+        if (password.length < 8) pwMsg = 'Password must be at least 8 characters long.';
+        else if (!/[A-Z]/.test(password)) pwMsg = 'Password must contain at least one uppercase letter.';
+        else if (!/[a-z]/.test(password)) pwMsg = 'Password must contain at least one lowercase letter.';
+        else if (!/[0-9]/.test(password)) pwMsg = 'Password must contain at least one digit.';
+        err('full_name', name.trim().length < 2 ? 'Please enter your full name (at least 2 characters).' : '');
+        err('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? '' : 'Please enter a valid email address.');
+        err('phone', /^(?:\+94\d{9}|0\d{9}|\d{9})$/.test(phone.trim().replace(/[\s-]/g, '')) ? '' : 'Please enter a valid Sri Lankan phone number (for example 0771234567).');
+        err('address', address.trim().length < 10 ? 'Please enter your full address (at least 10 characters).' : '');
+        err('password', pwMsg);
+        err('confirm_password', (confirm !== '' && confirm === password) ? '' : 'Passwords do not match.');
+        // Summary in the brief's order: empty, bad email, weak password, mismatch, short phone/address.
+        var s = [];
+        [['full_name', name], ['email', email], ['phone', phone], ['address', address], ['password', password], ['confirm_password', confirm]].forEach(function (f) { if (f[1].trim() === '') s.push('Please fill in: ' + f[0].replace('_', ' ') + '.'); });
+        if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) s.push('Please enter a valid email address.');
+        if (password && pwMsg) s.push(pwMsg);
+        if (password && confirm && confirm !== password) s.push('Passwords do not match.');
+        if (phone.trim() && !/^(?:\+94\d{9}|0\d{9}|\d{9})$/.test(phone.trim().replace(/[\s-]/g, ''))) s.push('Please enter a valid Sri Lankan phone number (at least 9 digits).');
+        if (address.trim() && address.trim().length < 10) s.push('Please enter your full address (at least 10 characters).');
+        var box = document.getElementById('error-summary'), demo = document.getElementById('demo-message');
+        if (s.length) { demo.classList.add('hidden'); box.classList.remove('hidden'); box.innerHTML = '<h2 class="font-bold">Please fix the following errors:</h2><ol class="list-decimal ml-6">' + s.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ol>'; box.focus(); }
+        else { box.classList.add('hidden'); demo.classList.remove('hidden'); demo.textContent = 'This is a demonstration only. No account was created and no data was saved.'; form.reset(); }
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Products (Tailwind Prototype) | GreenLeaf Nursery</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAF7F0] text-[#1B3A1F]">
+<header class="bg-[#2E7D32] text-white">
+<div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap gap-3 items-center">
+<a href="catalogue.html" class="font-bold text-lg">&#127807; GreenLeaf Nursery</a>
+<span class="bg-white text-[#2E7D32] font-bold rounded-full px-3 py-0.5 text-sm">Prototype &middot; Tailwind</span>
+<nav class="ml-auto space-x-3"><a class="underline" href="catalogue.html">Shop Products (Prototype)</a><a class="underline" href="register.html">Register (Prototype)</a></nav>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-4 py-8">
+<h1 class="text-2xl font-bold mb-2">Shop Products (Prototype — Tailwind)</h1>
+<p class="mb-4">Same content and behaviour as the custom-CSS catalogue, rebuilt with the Tailwind CDN. Demo data only; nothing is saved.</p>
+<form action="catalogue.html" method="get" role="search" class="flex flex-wrap gap-3 items-end mb-6">
+<div><label class="block font-bold" for="q">Search</label><input class="border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" type="text" id="q" name="q" placeholder="Product name or keyword"></div>
+<div><label class="block font-bold" for="category">Category</label>
+<select class="border-2 border-[#c8dcc9] rounded-lg p-2 bg-white" id="category" name="category">
+<option value="">All categories</option><option>Plants</option><option>Seedlings</option><option>Gardening Tools</option><option>Watering Accessories</option><option>Agro Equipment</option>
+</select></div>
+<button class="bg-[#2E7D32] text-white rounded-lg px-5 py-2 font-bold" type="submit">Apply Filters (Prototype)</button>
+<a class="bg-white text-[#2E7D32] border-2 border-[#2E7D32] rounded-lg px-5 py-2 font-bold" href="catalogue.html">Clear filters</a>
+</form>
+<div id="product-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+<p class="mt-4 bg-[#E8F5E9] border-2 border-[#81C784] rounded-lg p-4">Demo data only. A search with no matches shows a "No products found" message with a Clear filters link. See also: <a class="underline text-[#2E7D32]" href="register.html">Register (Prototype — Tailwind)</a> &middot; <a class="underline text-[#2E7D32]" href="../custom/catalogue.html">Custom-CSS version</a></p>
+</main>
+<footer class="bg-[#E8F5E9] border-t-2 border-[#81C784] py-5"><div class="max-w-5xl mx-auto px-4"><p>GreenLeaf Nursery — Tailwind prototype. No data is saved.</p></div></footer>
+<script>
+// Demo product data (prototype only) — same data as the custom prototype.
+var PRODUCTS = [
+    { name: 'Mango Plant (Grafted)', category: 'Plants', price: 850.00, stock: 25, desc: 'Grafted mango plant, about 2 feet tall, ready for planting.' },
+    { name: 'Rose Plant (Red)', category: 'Plants', price: 450.00, stock: 40, desc: 'Healthy red rose plant in a nursery bag.' },
+    { name: 'Tomato Seedlings (Pack of 10)', category: 'Seedlings', price: 350.00, stock: 60, desc: 'Pack of 10 healthy tomato seedlings, ready to transplant.' },
+    { name: 'Garden Hand Trowel', category: 'Gardening Tools', price: 550.00, stock: 35, desc: 'Strong steel hand trowel with a comfortable grip.' },
+    { name: 'Watering Can (10 Litre)', category: 'Watering Accessories', price: 1100.00, stock: 15, desc: '10 litre plastic watering can with a rose head.' },
+    { name: 'Organic Compost (5kg Bag)', category: 'Agro Equipment', price: 750.00, stock: 2, desc: '5kg bag of organic compost. Low stock.' },
+    { name: 'Wheelbarrow (Steel)', category: 'Agro Equipment', price: 12500.00, stock: 0, desc: 'Steel wheelbarrow. Out of stock.' },
+    { name: 'Pruning Shears', category: 'Gardening Tools', price: 950.00, stock: 20, desc: 'Sharp pruning shears for small branches and trimming.' }
+];
+(function () {
+    var params = new URLSearchParams(location.search);
+    var q = (params.get('q') || '').toLowerCase();
+    var cat = params.get('category') || '';
+    var html = '';
+    PRODUCTS.forEach(function (p) {
+        if (q && (p.name + ' ' + p.desc).toLowerCase().indexOf(q) === -1) return;
+        if (cat && p.category !== cat) return;
+        var label = p.stock <= 0 ? 'Out of Stock' : (p.stock <= 5 ? 'Low Stock — only ' + p.stock + ' left' : 'In Stock');
+        var colour = p.stock <= 0 ? 'text-red-700' : (p.stock <= 5 ? 'text-yellow-800' : 'text-[#2E7D32]');
+        html += '<article class="bg-white border border-[#c8dcc9] rounded-xl p-4">' +
+            '<div class="bg-[#E8F5E9] border border-[#81C784] rounded-lg h-28 flex items-center justify-center text-5xl font-bold text-[#2E7D32]" aria-hidden="true">' + p.name.charAt(0) + '</div>' +
+            '<p class="text-sm text-gray-600 mt-2">' + p.category + '</p><h3 class="font-bold">' + p.name + '</h3><p>' + p.desc + '</p>' +
+            '<p class="font-bold text-[#1B5E20]">Rs. ' + p.price.toFixed(2) + '</p>' +
+            '<p class="font-bold ' + colour + '">' + label + '</p></article>';
+    });
+    document.getElementById('product-grid').innerHTML = html || '<p>No products found matching your search. <a class="underline" href="catalogue.html">Clear filters</a> to see all products.</p>';
+})();
+</script>
+</body>
+</html>

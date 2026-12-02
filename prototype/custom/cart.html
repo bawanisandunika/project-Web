@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<h1>Your Shopping Cart (Prototype)</h1>
+<p class="notice" id="demo-message" hidden></p>
+<table>
+<thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Line Total</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Mango Plant (Grafted)</td><td>Rs. 850.00</td><td><label for="qty1">Quantity</label> <input id="qty1" type="number" value="1" min="1" max="25" style="width:70px"></td><td>Rs. 850.00</td><td><button class="btn" type="button" data-demo-button>Remove (Prototype)</button></td></tr>
+<tr><td>Watering Can (10 Litre)</td><td>Rs. 1,100.00</td><td><label for="qty2">Quantity</label> <input id="qty2" type="number" value="1" min="1" max="15" style="width:70px"></td><td>Rs. 1,100.00</td><td><button class="btn" type="button" data-demo-button>Remove (Prototype)</button></td></tr>
+</tbody>
+<tfoot><tr><th colspan="3">Grand Total</th><th colspan="2">Rs. 1,950.00</th></tr></tfoot>
+</table>
+<p><a class="btn" href="checkout.html">Proceed to Checkout (Prototype)</a>
+<a class="btn btn-secondary" href="catalogue.html">Continue Shopping (Prototype)</a></p>
+<p class="notice">Prototype: quantities and totals are fixed demo values. No order is created and no data is saved. See also the prototype <a href="checkout.html">checkout</a>, <a href="orders.html">order history</a> and <a href="admin.html">admin dashboard</a> pages.</p>
+<p><a class="btn btn-secondary" href="admin.html">Admin Dashboard (Prototype)</a> <a class="btn btn-secondary" href="orders.html">My Orders (Prototype)</a></p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No data is saved.</p></div></footer>
+<script src="js/validation.js"></script>
+</body>
+</html>

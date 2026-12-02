@@ -1,0 +1,142 @@
+/* GreenLeaf Nursery — custom stylesheet (no framework).
+   Design tokens: primary green #2E7D32, light green #E8F5E9,
+   accent #81C784, cream background #FAF7F0, dark text #1B3A1F. */
+
+:root {
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --light-green: #E8F5E9;
+    --accent: #81C784;
+    --cream: #FAF7F0;
+    --text: #1B3A1F;
+    --muted: #5a6b5c;
+    --border: #c8dcc9;
+    --danger: #b71c1c;
+    --amber: #8d6e00;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+a { color: var(--green); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Header and navigation */
+.site-header { background: var(--green); color: #fff; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; }
+.logo { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.logo-leaf { margin-right: 4px; }
+.nav-list { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-list a { color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; display: inline-block; }
+.nav-list a:hover { background: var(--green-dark); text-decoration: underline; }
+
+main.container { padding-top: 24px; padding-bottom: 40px; min-height: 60vh; }
+
+.site-footer { background: var(--light-green); border-top: 2px solid var(--accent); padding: 24px 0; margin-top: 24px; }
+.site-footer p { margin: 6px 0; }
+.small { font-size: 0.9rem; color: var(--muted); }
+
+/* Hero */
+.hero { background: var(--light-green); border: 1px solid var(--accent); border-radius: var(--radius); padding: 32px 24px; margin-bottom: 28px; }
+.hero h1 { margin-top: 0; color: var(--green-dark); }
+.hero p { max-width: 640px; }
+
+/* Buttons */
+.btn, button.btn {
+    display: inline-block; background: var(--green); color: #fff;
+    border: none; border-radius: 8px; padding: 10px 18px;
+    font-size: 1rem; cursor: pointer; text-decoration: none; text-align: center;
+}
+.btn:hover { background: var(--green-dark); }
+.btn-secondary { background: #fff; color: var(--green); border: 2px solid var(--green); }
+.btn-secondary:hover { background: var(--light-green); }
+.btn-danger { background: var(--danger); }
+.btn[disabled], .btn-disabled { background: #9e9e9e; cursor: not-allowed; }
+
+/* Product grid and cards */
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 16px 0; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.card h3 { margin: 8px 0 4px; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.price { font-weight: bold; font-size: 1.15rem; color: var(--green-dark); }
+.category-tag { font-size: 0.85rem; color: var(--muted); }
+
+/* Product image placeholder: coloured tile with the product initial.
+   Used when image_url is empty, so no external images are needed. */
+.product-tile {
+    background: var(--light-green); border: 1px solid var(--accent);
+    border-radius: 8px; height: 150px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 4rem; font-weight: bold; color: var(--green);
+}
+.product-tile.large { height: 240px; font-size: 6rem; }
+.product-image { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+
+/* Stock labels */
+.stock { font-weight: bold; }
+.stock-in { color: var(--green); }
+.stock-low { color: var(--amber); }
+.stock-out { color: var(--danger); }
+
+/* Forms */
+form { max-width: 560px; }
+.field { margin-bottom: 16px; }
+label { display: block; font-weight: bold; margin-bottom: 4px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"],
+input[type="number"], select, textarea {
+    width: 100%; padding: 10px; border: 2px solid var(--border);
+    border-radius: 8px; font-size: 1rem; background: #fff; color: var(--text);
+}
+.field-error { color: var(--danger); font-size: 0.95rem; margin: 4px 0 0; }
+.input-error { border-color: var(--danger) !important; }
+.hint { font-size: 0.9rem; color: var(--muted); margin: 4px 0 0; }
+.error-summary { background: #fdecea; border: 2px solid var(--danger); border-radius: 8px; padding: 12px 16px; }
+.error-summary h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--danger); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0; }
+.filters .field { margin-bottom: 0; }
+.filters input, .filters select { width: auto; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 16px 0; }
+th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
+th { background: var(--light-green); }
+.inline-form { display: inline; }
+.inline-form input, .inline-form select { width: auto; }
+
+/* Flash messages and notices */
+.flash { border-radius: 8px; padding: 12px 16px; font-weight: bold; }
+.flash-success { background: var(--light-green); border: 2px solid var(--green); }
+.flash-error { background: #fdecea; border: 2px solid var(--danger); }
+.notice { background: var(--light-green); border: 2px solid var(--accent); border-radius: 8px; padding: 12px 16px; }
+.category-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.category-list a { background: #fff; border: 2px solid var(--green); border-radius: 999px; padding: 8px 16px; text-decoration: none; font-weight: bold; }
+.category-list a:hover { background: var(--light-green); }
+.detail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; }
+.stat strong { font-size: 2rem; display: block; color: var(--green-dark); }
+
+/* Responsive: single column under 700px */
+@media (max-width: 700px) {
+    .product-grid, .detail-layout, .stat-grid { grid-template-columns: 1fr; }
+    .nav-list { margin-left: 0; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    table { font-size: 0.9rem; }
+    th, td { padding: 6px; }
+}

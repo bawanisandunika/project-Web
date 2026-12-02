@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Products | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<h1>Shop Products (Prototype)</h1>
+<form action="catalogue.html" method="get" role="search">
+<div class="field"><label for="q">Search</label><input type="text" id="q" name="q" placeholder="Product name or keyword"></div>
+<div class="field"><label for="category">Category</label>
+<select id="category" name="category">
+<option value="">All categories</option><option>Plants</option><option>Seedlings</option><option>Gardening Tools</option><option>Watering Accessories</option><option>Agro Equipment</option>
+</select></div>
+<button class="btn" type="submit">Apply Filters (Prototype)</button>
+<a class="btn btn-secondary" href="catalogue.html">Clear filters</a>
+</form>
+<div class="grid" id="product-grid"></div>
+<p class="notice">Demo data only. A search with no matches shows a "No products found" message with a Clear filters link.</p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No data is saved.</p></div></footer>
+<script src="js/validation.js"></script>
+</body>
+</html>

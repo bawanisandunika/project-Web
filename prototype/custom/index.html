@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<section class="hero">
+<h1>Welcome to GreenLeaf Nursery &amp; Agro Equipment Store</h1>
+<p>Healthy plants, quality seedlings, gardening tools and agro equipment. Cash on Delivery only. This is a client-only prototype: no database, nothing is saved.</p>
+<form action="catalogue.html" method="get" role="search">
+<div class="field"><label for="q">Search products</label><input type="text" id="q" name="q" placeholder="For example: mango, hose, compost"></div>
+<button class="btn" type="submit">Search (Prototype)</button>
+</form>
+</section>
+<h2>Shop by Category</h2>
+<p><a href="catalogue.html?category=Plants">Plants</a> &middot; <a href="catalogue.html?category=Seedlings">Seedlings</a> &middot; <a href="catalogue.html?category=Gardening Tools">Gardening Tools</a> &middot; <a href="catalogue.html?category=Watering Accessories">Watering Accessories</a> &middot; <a href="catalogue.html?category=Agro Equipment">Agro Equipment</a></p>
+<h2>Featured Products (demo data)</h2>
+<div class="grid" id="product-grid"></div>
+<p class="notice">Prototype note: product data is demo data in <code>js/validation.js</code>. Clicking any order or login button shows a demonstration message only.</p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No accounts, orders or data are created.</p></div></footer>
+<script src="js/validation.js"></script>
+</body>
+</html>

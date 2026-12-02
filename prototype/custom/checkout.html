@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<h1>Checkout — Cash on Delivery (Prototype)</h1>
+<p class="notice">Prototype: this page shows the checkout layout only. Submitting it shows a demonstration message. No order is created and no data is saved.</p>
+<p class="notice" id="demo-message" hidden></p>
+<h2>Order Summary (demo data)</h2>
+<table>
+<thead><tr><th>Product</th><th>Quantity</th><th>Line Total</th></tr></thead>
+<tbody>
+<tr><td>Mango Plant (Grafted)</td><td>1</td><td>Rs. 850.00</td></tr>
+<tr><td>Watering Can (10 Litre)</td><td>1</td><td>Rs. 1,100.00</td></tr>
+</tbody>
+<tfoot><tr><th colspan="2">Grand Total</th><th>Rs. 1,950.00</th></tr></tfoot>
+</table>
+<h2>Delivery Details</h2>
+<form id="checkout-form">
+<div class="field"><label for="delivery_name">Full name</label><input type="text" id="delivery_name" name="delivery_name" value="Nimal Perera" required></div>
+<div class="field"><label for="delivery_phone">Phone number</label><input type="tel" id="delivery_phone" name="delivery_phone" value="0712345678" required></div>
+<div class="field"><label for="delivery_address">Delivery address</label><textarea id="delivery_address" name="delivery_address" rows="3" required>No. 45, Main Street, Matara, Sri Lanka</textarea></div>
+<p><strong>Payment method: Cash on Delivery.</strong> No online payment is taken in this prototype or in the live application.</p>
+<button class="btn" type="submit">Place Order — Cash on Delivery (Prototype)</button>
+<a class="btn btn-secondary" href="cart.html">Back to Cart (Prototype)</a>
+</form>
+<p>Empty-cart rule (prototype): if the demo cart were empty, this page would show "Your cart is empty" and the Place Order button would not be shown. Out-of-stock products cannot be added to the cart.</p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No order is created and no data is saved.</p></div></footer>
+<script>
+document.getElementById('checkout-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var m = document.getElementById('demo-message');
+  m.hidden = false;
+  m.textContent = 'Demonstration only: order number DEMO-1001, total Rs. 1,950.00, status Pending, Cash on Delivery. No order was created and no data was saved.';
+});
+</script>
+</body>
+</html>

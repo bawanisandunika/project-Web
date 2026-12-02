@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<h1>Admin Dashboard (Prototype)</h1>
+<p class="notice">Prototype: layout only, with demo counts. Nothing here changes any data. In the live application these pages require an administrator login (role = admin). No data is saved here.</p>
+<p class="notice" id="demo-message" hidden></p>
+<h2>Counts (demo data)</h2>
+<table>
+<thead><tr><th>Total products</th><th>Total categories</th><th>Pending orders</th><th>Low-stock products</th></tr></thead>
+<tbody><tr><td>16</td><td>5</td><td>3</td><td>1 (Organic Compost, stock 2)</td></tr></tbody>
+</table>
+<h2>Manage Products (demo data)</h2>
+<table>
+<thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>Mango Plant (Grafted)</td><td>Plants</td><td>Rs. 850.00</td><td>25</td><td><button class="btn" type="button" data-demo-button>Edit (Prototype)</button> <button class="btn" type="button" data-demo-button>Delete (Prototype)</button></td></tr>
+<tr><td>Organic Compost (5kg Bag)</td><td>Agro Equipment</td><td>Rs. 750.00</td><td>2 — Low Stock</td><td><button class="btn" type="button" data-demo-button>Edit (Prototype)</button> <button class="btn" type="button" data-demo-button>Delete (Prototype)</button></td></tr>
+<tr><td>Wheelbarrow (Steel)</td><td>Agro Equipment</td><td>Rs. 12,500.00</td><td>0 — Out of Stock</td><td><button class="btn" type="button" data-demo-button>Edit (Prototype)</button> <button class="btn" type="button" data-demo-button>Delete (Prototype)</button></td></tr>
+</tbody>
+</table>
+<h2>Manage Orders (demo data)</h2>
+<table>
+<thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Change status</th></tr></thead>
+<tbody>
+<tr><td>DEMO-1001</td><td>Nimal Perera (demo)</td><td>Rs. 1,950.00</td><td>Pending</td><td><label for="status1">Status</label> <select id="status1"><option>Pending</option><option>Confirmed</option><option>Preparing</option><option>Delivered</option><option>Cancelled</option></select> <button class="btn" type="button" data-demo-button>Update (Prototype)</button></td></tr>
+</tbody>
+</table>
+<h2>Categories (demo data)</h2>
+<p>Plants · Seedlings · Gardening Tools · Watering Accessories · Agro Equipment. Adding, editing or deleting a category in the prototype shows a demonstration message only.</p>
+<p><button class="btn" type="button" data-demo-button>Add Product (Prototype)</button> <button class="btn" type="button" data-demo-button>Add Category (Prototype)</button></p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No data is changed or saved.</p></div></footer>
+<script src="js/validation.js"></script>
+</body>
+</html>

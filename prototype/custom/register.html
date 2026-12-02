@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | GreenLeaf Nursery (Prototype)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="container">
+<a class="logo" href="index.html">&#127807; GreenLeaf Nursery</a> <span class="badge">Prototype</span>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="catalogue.html">Shop Products</a><a href="cart.html">Cart (Prototype)</a><a href="login.html">Login (Prototype)</a><a href="register.html">Register (Prototype)</a></nav>
+</div></header>
+<main class="container">
+<h1>Create Your Account (Prototype)</h1>
+<p>Try submitting this form empty, or with bad values, to see the validation. The 5 error cases appear in this order: (1) empty fields, (2) bad email, (3) weak password, (4) mismatched confirmation, (5) short phone / address. Nothing is saved.</p>
+
+<div class="error-summary" id="error-summary" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+<p class="notice" id="demo-message" hidden></p>
+
+<form id="register-form" novalidate>
+<div class="field"><label for="full_name">Full name</label><input type="text" id="full_name" name="full_name" required aria-describedby="full_name-error"><p class="field-error" id="full_name-error" aria-live="polite"></p></div>
+<div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" required aria-describedby="email-error"><p class="field-error" id="email-error" aria-live="polite"></p></div>
+<div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" name="phone" required aria-describedby="phone-error"><p class="hint">Sri Lankan number, for example 0771234567 or +94771234567.</p><p class="field-error" id="phone-error" aria-live="polite"></p></div>
+<div class="field"><label for="address">Delivery address</label><textarea id="address" name="address" rows="3" required aria-describedby="address-error"></textarea><p class="field-error" id="address-error" aria-live="polite"></p></div>
+<div class="field"><label for="password">Password</label><input type="password" id="password" name="password" required aria-describedby="password-error"><p class="hint">At least 8 characters, with one uppercase letter, one lowercase letter and one digit.</p><p class="field-error" id="password-error" aria-live="polite"></p></div>
+<div class="field"><label for="confirm_password">Confirm password</label><input type="password" id="confirm_password" name="confirm_password" required aria-describedby="confirm_password-error"><p class="field-error" id="confirm_password-error" aria-live="polite"></p></div>
+<button class="btn" type="submit">Register (Prototype)</button>
+</form>
+<p>Already have an account? <a href="login.html">Log in here (Prototype)</a>.</p>
+</main>
+<footer><div class="container"><p>GreenLeaf Nursery — client-only prototype. No account is created and no data is saved.</p></div></footer>
+<script src="js/validation.js"></script>
+</body>
+</html>
