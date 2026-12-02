@@ -19,12 +19,22 @@ $DB_PORT = getenv('DB_PORT') ?: '3306';
 $DB_NAME = getenv('DB_NAME') ?: 'nursery_agro';
 $DB_USER = getenv('DB_USER') ?: 'root';
 $DB_PASS = getenv('DB_PASS') ?: '';
+$DB_SSL  = getenv('DB_SSL');
 
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES   => false,
 ];
+
+$isRemote = !in_array($DB_HOST, ['localhost', '127.0.0.1'], true);
+if ($DB_SSL === 'true' || ($DB_SSL !== 'false' && $isRemote)) {
+    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    $sslCa = getenv('DB_SSL_CA');
+    if ($sslCa) {
+        $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+    }
+}
 
 try {
     $pdo = new PDO(
